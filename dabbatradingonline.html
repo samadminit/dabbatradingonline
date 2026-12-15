@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dabba Trading App | India's Top Online Dabba Trading Software</title>
+<meta name="description" content="Dabba Trading App – live market insights, smooth and fast experience, smart trading instruments and 24/7 customer service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a2540;
+    --yellow:#fcd53f;
+    --green:#22c55e;
+    --green-dark:#16a34a;
+    --ink:#101820;
+    --text:#4a5568;
+    --line:#e6e9ef;
+    --soft:#f5f7fa;
+    --radius:16px;
+    --max:1200px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--text);
+    background:#fff;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{color:var(--ink);font-weight:700;line-height:1.2;margin:0;letter-spacing:-.02em}
+  p{margin:0 0 16px}
+  a{color:var(--green-dark);text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  img{display:block;max-width:100%}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+  .section{padding:78px 0}
+  .section--soft{background:var(--soft)}
+  .center{text-align:center}
+  .title{font-size:clamp(28px,3.4vw,40px);text-align:center}
+  .lead{font-size:17px;max-width:820px;margin:18px auto 0;text-align:center}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 28px;border-radius:10px;font-size:16px;font-weight:600;line-height:1.2;
+    border:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,37,64,.18)}
+  .btn--yellow{background:var(--yellow);color:#14181f}
+  .btn--grey{background:#8b95a5;color:#fff}
+  .btn--green{background:var(--green);color:#fff}
+  .btn--green:hover{background:var(--green-dark)}
+  .btn svg{width:18px;height:18px;flex:0 0 auto}
+  .btn-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+  .section-cta{display:flex;justify-content:center;margin-top:34px}
+
+  /* header */
+  .header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+  .logo img{height:42px;width:auto}
+  .nav{display:flex;align-items:center;gap:6px}
+  .nav a{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;font-size:15px;font-weight:500;color:#24303d;border-radius:8px}
+  .nav a:hover{color:var(--green-dark);background:#f2f7f4}
+  .nav-item{position:relative}
+  .nav-drop{
+    position:absolute;top:100%;left:0;min-width:260px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;box-shadow:0 18px 40px rgba(10,37,64,.12);padding:8px;
+    opacity:0;visibility:hidden;transform:translateY(6px);transition:all .18s ease;
+  }
+  .nav-item:hover .nav-drop{opacity:1;visibility:visible;transform:translateY(0)}
+  .nav-drop a{display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#24303d}
+  .nav-drop a:hover{background:#f2f7f4;color:var(--green-dark)}
+  .header-actions{display:flex;align-items:center;gap:12px}
+  .header-actions .btn{padding:11px 24px;font-size:15px}
+  #nav-toggle{display:none}
+  .burger{
+    display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;
+    align-items:center;justify-content:center;cursor:pointer;color:#24303d;font-size:20px;line-height:1;
+  }
+  .mobile{display:none;border-top:1px solid var(--line);background:#fff;padding:10px 0 18px}
+  .mobile a{display:block;padding:11px 4px;font-size:15px;color:#24303d;border-bottom:1px solid #f0f2f6}
+  .mobile .btn{margin-top:14px;width:100%}
+  #nav-toggle:checked ~ .mobile{display:block}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,#0a2540 0%,#0d3055 100%);color:#fff;padding:64px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  .hero h1{color:#fff;font-size:clamp(38px,5vw,62px);margin:20px 0 22px}
+  .badge{
+    display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    border-radius:10px;padding:10px 18px;font-size:14px;font-weight:500;color:#f1f5f9;
+  }
+  .hero-list{display:grid;gap:12px;margin-bottom:26px}
+  .hero-list li{display:flex;align-items:center;gap:12px;font-size:17px;color:#eaf1f8}
+  .hero-list .arrow{color:var(--yellow);font-weight:700}
+  .hero-text{margin-top:26px;font-size:15px;color:#d3dee9;max-width:520px}
+  .hero-media img{width:100%;height:auto}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;box-shadow:0 10px 30px rgba(16,24,32,.05)}
+  .card h3{font-size:20px;margin-bottom:10px}
+  .card p{font-size:15px;margin:0}
+  .card-icon{
+    width:52px;height:52px;border-radius:14px;background:#eafaf0;color:var(--green-dark);
+    display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .card-icon svg{width:26px;height:26px}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  .split h2{font-size:clamp(26px,3.2vw,36px)}
+  .check-list{display:grid;gap:14px;margin-top:22px}
+  .check-list li{position:relative;padding-left:34px;font-size:16px;color:#33414f}
+  .check-list li::before{
+    content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;
+    background:#eafaf0;color:var(--green-dark);font-size:13px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .perks{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .perk{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:500;color:#24303d}
+  .perk strong{color:var(--green-dark)}
+  .store img{width:100%;max-width:330px;height:auto}
+  .rounded{width:100%;height:auto;border-radius:16px}
+
+  /* tabs (css only) */
+  .tabs{margin-top:26px}
+  .tabs input{position:absolute;opacity:0;pointer-events:none}
+  .tab-labels{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;justify-content:center}
+  .tab-labels label{
+    padding:12px 22px;border-radius:10px;border:1px solid var(--line);background:#fff;
+    font-size:15px;font-weight:600;color:#24303d;cursor:pointer;transition:all .18s ease;
+  }
+  .tab-labels label:hover{border-color:#cfe0d6}
+  .panel{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;font-size:16px}
+  #tab1:checked ~ .tab-labels label[for="tab1"],
+  #tab2:checked ~ .tab-labels label[for="tab2"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  #tab1:checked ~ #panel1{display:block}
+  #tab2:checked ~ #panel2{display:block}
+
+  /* faq */
+  .faq{display:grid;gap:14px;margin-top:32px;max-width:900px;margin-left:auto;margin-right:auto}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 22px;box-shadow:0 6px 18px rgba(16,24,32,.04)}
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+    gap:18px;padding:18px 0;font-size:17px;font-weight:600;color:var(--ink);
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:22px;font-weight:500;color:var(--green-dark);line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{font-size:15px;padding:0 0 18px;margin:0}
+
+  /* cta */
+  .cta{background:linear-gradient(140deg,#0a2540 0%,#0f3b66 100%);color:#fff;text-align:center;padding:70px 0}
+  .cta h2{color:#fff;font-size:clamp(26px,3.2vw,38px)}
+  .cta p{color:#d7e3ee;margin:14px 0 26px;font-size:17px}
+
+  /* branches */
+  .branches{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px}
+  .branch{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 10px 30px rgba(16,24,32,.05)}
+  .branch p{font-size:15px;margin-bottom:12px}
+  .branch a{font-weight:600;font-size:15px}
+
+  /* footer */
+  .footer{background:#0a2540;color:#c7d4e1;padding:62px 0 40px;font-size:15px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px}
+  .footer h4{color:#fff;font-size:18px;margin-bottom:16px}
+  .footer p{color:#b9c8d7;font-size:15px}
+  .footer-logo{height:40px;width:auto;margin-bottom:18px;background:#fff;padding:6px 10px;border-radius:8px}
+  .footer-links{display:grid;gap:10px}
+  .footer-links a{color:#c7d4e1;font-size:15px}
+  .footer-links a:hover{color:var(--yellow)}
+
+  /* floating whatsapp */
+  .wa-float{
+    position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;
+    background:#25d366;color:#fff;display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 26px rgba(37,211,102,.4);z-index:70;
+  }
+  .wa-float svg{width:30px;height:30px}
+
+  @media (max-width:1024px){
+    .nav,.header-actions{display:none}
+    .burger{display:inline-flex}
+    .hero-grid,.split{grid-template-columns:1fr;gap:34px}
+    .hero-media{order:2}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  }
+  @media (max-width:760px){
+    .section{padding:56px 0}
+    .cards,.branches{grid-template-columns:1fr}
+    .hero{padding:44px 0 52px}
+    .btn-row .btn{flex:1 1 100%}
+    .footer-grid{grid-template-columns:1fr}
+    .panel{padding:22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <input id="nav-toggle" type="checkbox">
+  <div class="wrap header-inner">
+    <a class="logo" href="/" aria-label="Dabba Trading">
+      <img src="https://dabbatrading.com/wp-content/uploads/2025/08/cropped-Dabba-Trading-a1-300x48.png" alt="Dabba Trading" width="300" height="48">
+    </a>
+
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/">About Us</a>
+      <div class="nav-item">
+        <a href="/">Dabba Trading Online in India
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="nav-drop">
+          <a href="https://dabbatrading.com/dabba-trading-online-in-indore/">Dabba Trading Online in Indore</a>
+          <a href="https://dabbatrading.com/dabba-trading-online-in-delhi/">Dabba Trading Online in Delhi</a>
+          <a href="https://dabbatrading.com/dabba-trading-online-in-hyderabad/">Dabba Trading Online in Hyderabad</a>
+          <a href="https://dabbatrading.com/dabba-trading-online-in-gujarat/">Dabba Trading Online in Gujarat</a>
+        </div>
+      </div>
+      <a href="https://dabbatrading.com/blog/">Blog</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--yellow" href="https://walink.me/vbgbbi">Sign Up</a>
+      <a class="btn btn--green" href="https://walink.me/vbgbbi">Login</a>
+    </div>
+
+    <label class="burger" for="nav-toggle" aria-label="Menu">&#9776;</label>
+  </div>
+
+  <div class="mobile">
+    <div class="wrap">
+      <a href="/">Home</a>
+      <a href="/">About Us</a>
+      <a href="/">Dabba Trading Online in India</a>
+      <a href="https://dabbatrading.com/blog/">Blog</a>
+      <a class="btn btn--yellow" href="https://walink.me/vbgbbi">Sign Up</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Turn ₹1 into ₹500 power – trade big, pay zero with Dabba Trading Brokers!</span>
+          <h1>Dabba Trading App</h1>
+          <ul class="hero-list">
+            <li><span class="arrow">➜</span> Live market insights</li>
+            <li><span class="arrow">➜</span> Smooth and fast experience</li>
+            <li><span class="arrow">➜</span> Smart trading instruments</li>
+            <li><span class="arrow">➜</span> Customer Service 24/7</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--yellow" href="https://walink.me/vbgbbi">Trade Now
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.15-.15.35-.37.5-.57.15-.2.2-.35.3-.55.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47s1.07 2.86 1.22 3.06c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.79 9.79 0 0 1-1.5-5.22c0-5.41 4.41-9.81 9.82-9.81 2.62 0 5.09 1.02 6.94 2.88a9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.41 9.81-9.82 9.81zM20.5 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.87c0 2.09.55 4.13 1.59 5.93L.07 24l6.34-1.66a11.85 11.85 0 0 0 5.64 1.44h.01c6.55 0 11.88-5.33 11.88-11.87 0-3.17-1.24-6.15-3.44-8.42z"/></svg>
+            </a>
+            <a class="btn btn--grey" href="https://walink.me/vbgbbi">Or try demo</a>
+          </div>
+          <p class="hero-text">Trade smartly with an efficient and user friendly <b>Dabba Trading App</b> that makes your trading process easier and smoother. Experience smooth trading with us!</p>
+        </div>
+        <div class="hero-media">
+          <img src="https://dabbatrading.com/wp-content/uploads/2025/08/IMG_00011.png" alt="Dabba Trading App on laptop and mobile" width="1009" height="650">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="section">
+    <div class="wrap">
+      <h2 class="title">Why Choose Us?</h2>
+      <p class="lead">The <b>Dabba Trading App</b> offers an easy and enjoyable process that lets users participate in various trading activities.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+          </span>
+          <h3>User-friendly Interface</h3>
+          <p>The application has an easy-to-use user interface that enables users to locate the features, browse information and carry out various actions.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <h3>Fast and Efficient Performance</h3>
+          <p>The app focuses on speed and efficiency. Users can enjoy the features of the app while trading.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>
+          </span>
+          <h3>24/7 Support</h3>
+          <p>Our dedicated support team is available 24/7 to assist users with any questions or issues, ensuring a smooth and reliable trading experience whenever they need help.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <h3>Secure User Experience</h3>
+          <p>User data security is one of the key issues in many trading platforms. We follow responsible data management practices and appropriate security practices to safeguard user data.</p>
+        </div>
+      </div>
+      <div class="section-cta">
+        <a class="btn btn--green" href="https://walink.me/vbgbbi">Start Your Trading journey</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUICK APP ===== -->
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 class="title">Quick Dabba Trading App</h2>
+          <ul class="check-list">
+            <li>Enjoy a simple, easy-to-navigate interface to access all necessary elements.</li>
+            <li>Experience smooth and responsive navigation across all supported devices.</li>
+            <li>Get access to relevant trading information through a simple and user friendly digital platform.</li>
+            <li>Enjoy timely customer support for any questions related to trading and the platform.</li>
+          </ul>
+          <div class="perks">
+            <span class="perk">Free <a href="https://wa.link/3kpdo0">dabba trading account</a></span>
+            <span class="perk"><strong>500x</strong> Exposure in Intraday</span>
+            <span class="perk"><strong>50X</strong> Exposure in Carry Forward</span>
+            <span class="perk">4×7 Support and Help</span>
+            <span class="perk">Quickest Deposit &amp; Payouts</span>
+          </div>
+        </div>
+        <div class="store">
+          <a href="https://walink.me/vbgbbi">
+            <img src="https://dabbatrading.com/wp-content/uploads/2025/06/app-store-and-google-play-768x576-2-300x225.webp" alt="Dabba Trading - Google &amp; IOS App Store" width="300" height="225">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT IS / HOW IT WORKS (tabs) ===== -->
+  <section class="section">
+    <div class="wrap">
+      <h2 class="title">What is Dabba Trading App?</h2>
+      <div class="tabs">
+        <input type="radio" name="dt-tabs" id="tab1" checked>
+        <input type="radio" name="dt-tabs" id="tab2">
+        <div class="tab-labels">
+          <label for="tab1">What is Dabba Trading App?</label>
+          <label for="tab2">How Dabba Trading Works</label>
+        </div>
+        <div class="panel" id="panel1">
+          <p><b>Dabba Trading</b> App usually refers to an application that allows off-exchange trading, where users can bet on price movements without having their transactions performed through official stock exchanges.</p>
+          <p>Even though such applications may promise an easy user interface, low fees, or demo accounts users should verify whether the service is authorised to operate legally.</p>
+        </div>
+        <div class="panel" id="panel2">
+          <p>Users usually provide buying or selling instructions to the platform operator, and the platform settles profits or losses directly between them, not via the authorized exchange. You can have your own <b>Dabba trading ID</b> to track the details.</p>
+          <p><b>Key Features of Dabba Trading app are ,</b></p>
+          <ul class="check-list">
+            <li>Mobile access</li>
+            <li>Display market prices</li>
+            <li>Account dashboard</li>
+            <li>Free demo accounts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="section section--soft">
+    <div class="wrap">
+      <h2 class="title">10+ Years of Experience Since 2010</h2>
+      <p class="lead">With more than 10 years of experience, we aim to provide users with a simple, reliable and user-friendly trading experience. Over the years, we have gained extensive experience evaluating customer requirements, expanding platform capabilities, and delivering delightful digital experiences. Our platform always focuses on improving usability and functionality.</p>
+      <p class="lead">When you choose us, you choose a team that values consistency and client satisfaction. Since 2010 we have created a trusted approach based on delivering exceptional digital solutions and long-term value.</p>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>How Dabba Trading Works</h2>
+          <p style="margin-top:18px">Users usually provide buying or selling instructions to the platform operator, and the platform settles profits or losses directly between them, not via the authorized exchange. You can have your own Dabba trading ID to track the details.</p>
+          <h3 style="font-size:22px;margin:26px 0 6px">Key Features of Dabba Trading app are,</h3>
+          <ul class="check-list">
+            <li>Mobile access</li>
+            <li>Display market prices</li>
+            <li>Account dashboard</li>
+            <li>Free demo accounts</li>
+          </ul>
+        </div>
+        <div>
+          <img class="rounded" src="https://dabbatrading.com/wp-content/uploads/2025/06/atrading-1536x851-1-768x426.webp" alt="dabba trading" width="768" height="426">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECURITY ===== -->
+  <section class="section section--soft">
+    <div class="wrap">
+      <h2 class="title">Security. Transparency. A platform you can trust</h2>
+      <p class="lead">Security and transparency are the top priorities of our Dabba Trading app. We build trust with customers through best practices. We are still working to improve our processes so users can use the platform with confidence.</p>
+      <p class="lead">Install our App from the authorised Dabba Trading APK link and enjoy safe and transparent Dabba Trading with us.</p>
+      <div class="split" style="margin-top:40px">
+        <div class="cards" style="margin-top:0">
+          <div class="card">
+            <h3>Data protection</h3>
+            <p>Our priority is safeguarding user information and that is our primary motto. We follow strict security regulations to keep your information safe and confidential.</p>
+          </div>
+          <div class="card">
+            <h3>Customer Service</h3>
+            <p>Our customer service team is always ready to help you out if you face any difficulties during trading. We always believe good communication leads to a more transparent experience.</p>
+          </div>
+          <div class="card">
+            <h3>Continuous Improvements</h3>
+            <p>Security and openness remain our top priorities. We are constantly working to improve our services and user experience.</p>
+          </div>
+          <div class="card">
+            <h3>Security Update</h3>
+            <p>As part of our commitment to platform security we regularly review our existing security system and make the required modifications. Regular review enables us to provide a safer and more reliable trading experience.</p>
+          </div>
+        </div>
+        <div>
+          <img class="rounded" src="https://dabbatrading.com/wp-content/uploads/2025/06/Experience-11-768x669.webp" alt="Dabba Trading - 11 Years Experience" width="768" height="669">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUPPORT ===== -->
+  <section class="section">
+    <div class="wrap">
+      <h2 class="title">Customer support you can count on</h2>
+      <p class="lead">We offer better customer service. Our team is always ready to help customers with their needs.</p>
+      <div class="split" style="margin-top:40px">
+        <div>
+          <img class="rounded" src="https://dabbatrading.com/wp-content/uploads/2025/06/Dabba-Trading-Karan@4x-768x1071.png.webp" alt="Dabba Trading - Logo" width="768" height="1071" style="max-width:430px">
+        </div>
+        <div class="cards" style="margin-top:0">
+          <div class="card">
+            <h3>Quick Response</h3>
+            <p>Our customer support is available 24/7 to solve customer queries. We aim to make it easy for clients to get help when they experience difficulties while using the app</p>
+          </div>
+          <div class="card">
+            <h3>Clear and informative Guidance</h3>
+            <p>We provide simple guidance to help consumers better understand the platform and its features. Our support team explains everything they need to know clearly so they don’t get confused.</p>
+          </div>
+          <div class="card">
+            <h3>Customer Care Continues</h3>
+            <p>We continue to engage our users after they begin using the platform. We are here to answer their questions, get their input and make their experience even better.</p>
+          </div>
+          <div class="card">
+            <h3>Technical Support</h3>
+            <p>Clients can connect directly to our experienced support agents about trading and non-trading queries via phone or email.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="wrap">
+      <h2>Your All-In-One Free Dabba Trading Account</h2>
+      <p>Open your Dabba account within 2 minutes on WhatsApp</p>
+      <a class="btn btn--yellow" href="https://walink.me/vbgbbi">Whatsapp Now
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.15-.15.35-.37.5-.57.15-.2.2-.35.3-.55.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47s1.07 2.86 1.22 3.06c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.79 9.79 0 0 1-1.5-5.22c0-5.41 4.41-9.81 9.82-9.81 2.62 0 5.09 1.02 6.94 2.88a9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.41 9.81-9.82 9.81zM20.5 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.87c0 2.09.55 4.13 1.59 5.93L.07 24l6.34-1.66a11.85 11.85 0 0 0 5.64 1.44h.01c6.55 0 11.88-5.33 11.88-11.87 0-3.17-1.24-6.15-3.44-8.42z"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== BRANCHES ===== -->
+  <section class="section section--soft">
+    <div class="wrap">
+      <h2 class="title">Our Dabba Trading Branches in India</h2>
+      <div class="branches">
+        <div class="branch">
+          <p>Our Delhi branch serves as the cornerstone of our dabba trading operations, offering clients in the capital a seamless trading experience with expert guidance and unmatched market insights.</p>
+          <p style="margin-bottom:0">Checkout the Page – <a href="https://dabbatrading.com/dabba-trading-online-in-delhi/"><b>Dabba Trading Broker in Delhi</b></a></p>
+        </div>
+        <div class="branch">
+          <p>As our flagship branch, the Hyderabad office has been leading the way in dabba trading for over 14 years, delivering exceptional service and high returns to our esteemed clientele.</p>
+          <p style="margin-bottom:0">Checkout the Page – <a href="https://dabbatrading.com/dabba-trading-online-in-hyderabad/"><b>Dabba Trading online Hyderabad</b></a></p>
+        </div>
+        <div class="branch">
+          <p>Located in the heart of Kolkata, our branch is dedicated to providing personalized dabba trading services, leveraging local market knowledge to maximize returns for our clients.</p>
+          <p style="margin-bottom:0">Checkout the Page – <a href="https://dabbatrading.com/dabba-trading-online-in-kolkata/"><b>Dabba trading App Kolkata</b></a></p>
+        </div>
+        <div class="branch">
+          <p>Our Indore branch stands as a vital hub for our dabba trading network, delivering a smooth and reliable trading experience to clients across the city. With personalized support, deep market understanding, and fast execution, we ensure traders in Indore can trade confidently and efficiently.</p>
+          <p style="margin-bottom:0">Checkout the Page – <a href="https://dabbatrading.com/dabba-trading-online-in-indore/"><b>Dabba Trading Broker in Indore</b></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section">
+    <div class="wrap">
+      <h2 class="title">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is a Dabba Trading App?</summary>
+          <p>The Dabba Trading App is an application that provides the opportunity for people to do trading depending on the fluctuations of market prices.</p>
+        </details>
+        <details>
+          <summary>What are the Benefits of a Dabba Trading App?</summary>
+          <p>Good trading apps give you market movement data, a simple interface to make orders quickly and easy account maintenance.</p>
+        </details>
+        <details>
+          <summary>Are Dabba Trading Apps Simple to Use?</summary>
+          <p>Yes. Most of the apps are simple to use. You can easily track your trading and view account information from your home.</p>
+        </details>
+        <details>
+          <summary>Can we use a Mobile Dabba Trading App?</summary>
+          <p>Yeah, you can do it. Most apps feature intuitive user interfaces that make it easy to track your activity.</p>
+        </details>
+        <details>
+          <summary>Can I test the platform without investing?</summary>
+          <p>Yes. Dabba Trading software provides a free demo. This is a good opportunity to learn more about trading.</p>
+        </details>
+        <details>
+          <summary>Is the Dabba Trading App suitable for beginners?</summary>
+          <p>New traders should learn how trading works before they start trading, learn about the risks involved in the market and read the platform’s terms thoroughly. Initial knowledge can support users in making better selections.</p>
+        </details>
+        <details>
+          <summary>Does the Dabba Trading App have easy trading features?</summary>
+          <p>Yes. The Dabba Trading App is user friendly and gives you regular market information. Features may differ from platform to platform so users should note them carefully.</p>
+        </details>
+      </div>
+      <div class="section-cta">
+        <a class="btn btn--green" href="https://walink.me/vbgbbi">Request a Quote Today</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img class="footer-logo" src="https://dabbatrading.com/wp-content/uploads/2025/08/cropped-Dabba-Trading-a1-300x48.png" alt="Dabba Trading" width="300" height="48">
+      <h4>India’s Top Online Dabba Trading Software</h4>
+      <p>Get access to the best dabba trading online software at a minimum price. Our software ensures a smooth and secure trading experience. Whether you need a dabba trading broker, app, or comprehensive platform, we have it all.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <div class="footer-links">
+        <a href="https://dabbatrading.com/">Dabba Trading Online in India</a>
+        <a href="https://dabbatrading.com/dabba-trading-online-in-kolkata/">Dabba Trading Online in Kolkata</a>
+        <a href="https://dabbatrading.com/dabba-trading-online-in-nagpur/">Dabba Trading Online in Nagpur</a>
+        <a href="https://dabbatrading.com/dabba-trading-online-in-indore/">Dabba Trading Online in Indore</a>
+        <a href="https://dabbatrading.com/dabba-trading-online-in-delhi/">Dabba Trading Online in Delhi</a>
+        <a href="https://dabbatrading.com/dabba-trading-online-in-hyderabad/">Dabba Trading Online in Hyderabad</a>
+        <a href="https://dabbatrading.com/dabba-trading-online-in-surat/">Dabba Trading Online in Surat</a>
+        <a href="https://dabbatrading.com/dabba-trading-online-in-bangalore/">Dabba Trading Online in Bangalore</a>
+        <a href="https://dabbatrading.com/dabba-trading-online-in-gujarat/">Dabba Trading Online in Gujarat</a>
+      </div>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <p>Talk to our team on WhatsApp and open your trading account in minutes.</p>
+      <a class="btn btn--green" href="https://walink.me/vbgbbi">WhatsApp us</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://walink.me/vbgbbi" aria-label="WhatsApp us">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.15-.15.35-.37.5-.57.15-.2.2-.35.3-.55.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47s1.07 2.86 1.22 3.06c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.79 9.79 0 0 1-1.5-5.22c0-5.41 4.41-9.81 9.82-9.81 2.62 0 5.09 1.02 6.94 2.88a9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.41 9.81-9.82 9.81zM20.5 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.87c0 2.09.55 4.13 1.59 5.93L.07 24l6.34-1.66a11.85 11.85 0 0 0 5.64 1.44h.01c6.55 0 11.88-5.33 11.88-11.87 0-3.17-1.24-6.15-3.44-8.42z"/></svg>
+</a>
+
+</body>
+</html>
