@@ -3,20 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Redirecting to Home | Dabba Trading Online</title>
+  <title>Page Not Found | Dabba Trading</title>
   <meta name="robots" content="noindex">
-  <script>window.location.replace("https://dabbatradingonline.com/");</script>
-  <meta http-equiv="refresh" content="0; url=https://dabbatradingonline.com/">
+  <meta name="theme-color" content="#11130F">
+  <style>
+    :root { --paper: #F2EEE3; --ink: #11130F; --lime: #D3F64A; --orange: #FF5B36; --muted: #5E6158; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(17, 19, 15, .05) 1px, transparent 1px) 0 0 / 56px 56px,
+        linear-gradient(90deg, rgba(17, 19, 15, .05) 1px, transparent 1px) 0 0 / 56px 56px,
+        var(--paper);
+    }
+    main { width: 100%; max-width: 620px; text-align: left; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 22px; padding: 8px 15px; border-radius: 999px;
+      background: var(--ink); color: var(--paper);
+      font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+    .code {
+      margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+      font-size: clamp(96px, 24vw, 180px); line-height: .85; letter-spacing: -.04em;
+    }
+    .code i { font-style: italic; color: var(--orange); }
+    h1 {
+      margin: 22px 0 12px; font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+      font-size: clamp(30px, 6vw, 44px); line-height: 1.05; letter-spacing: -.02em;
+    }
+    h1 em { font-style: italic; }
+    p { margin: 0 0 28px; max-width: 46ch; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    a {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 24px; border-radius: 999px; border: 1px solid var(--ink);
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    a:hover { transform: translateY(-2px); }
+    a.primary { background: var(--ink); color: var(--paper); }
+    a.secondary { background: transparent; color: var(--ink); }
+    a.primary span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--ink); }
+    @media (prefers-reduced-motion: reduce) { a { transition: none; } a:hover { transform: none; } }
+  </style>
 </head>
-<body style="font-family: Arial, sans-serif; text-align: center; padding-top: 60px;">
-  <h1>Page not found</h1>
-  <p>The page you are looking for could not be found. You are being redirected to our home page.</p>
-  <p>If you are not redirected automatically, <a href="https://dabbatradingonline.com/">click here to go to the home page</a>.</p>
-  <!--
-    This comment pads the file so that its size is larger than 512 bytes.
-    Some browsers, such as Chrome, ignore small error pages and show their own
-    default error page instead of this one. Keep this comment in place so the
-    redirect script above can run and send visitors to the home page.
-  -->
+<body>
+  <main>
+    <span class="tag">Dabba Trading · Error</span>
+    <p class="code">4<i>0</i>4</p>
+    <h1>This page took an <em>off-exchange</em> detour.</h1>
+    <p>The page you are looking for doesn’t exist, was moved, or the address was typed incorrectly. Head back to the home page or message us on WhatsApp.</p>
+    <div class="actions">
+      <a class="primary" href="https://dabbatradingonline.com/">Back to home <span aria-hidden="true">↗</span></a>
+      <a class="secondary" href="https://walink.me/kfv6ul">Chat on WhatsApp</a>
+    </div>
+  </main>
 </body>
 </html>
