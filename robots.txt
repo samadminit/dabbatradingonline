@@ -1,12 +1,8 @@
 # robots.txt for https://dabbatradingonline.com
-# Single-page static website hosted on GitHub Pages.
 # All search engines and crawlers are welcome to crawl and index the site.
 
 User-agent: *
 Allow: /
 
-# Never index the local archive copies if they are ever uploaded to the repo
-Disallow: /index%20-%20Copy.html
-Disallow: /OLD%20GITHUB.html
 
 Sitemap: https://dabbatradingonline.com/sitemap.xml
